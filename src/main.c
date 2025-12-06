@@ -1,6 +1,8 @@
-#include <stdio.h>
+#include "flecs.h"
 
 int main() {
-  printf("Hello bricks...\n");
+  ecs_world_t *world = ecs_init();
+  ecs_fini(world);
+
   return 0;
 }

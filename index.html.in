@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>@PROJECT_NAME@</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<noscript>You need JavaScript enabled to run the WebAssembly build.</noscript>
+<script type="module">
+import my_app from "./@PROJECT_NAME@.js";
+
+const moduleConfig = {
+    locateFile(path) {
+        return path;
+    },
+    print: console.log,
+    printErr: console.error
+};
+
+my_app(moduleConfig).then(instance => {
+    console.log("WASM module initialized", instance);
+}).catch(err => {
+    console.error("Failed to initialize WASM module", err);
+});
+</script>
+</body>
+</html>
